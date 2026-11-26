@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Porsche | Driven by Dreams</title>
+  <style>
+    /* Reset & Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #111111;
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Navigation Bar */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.25rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: opacity 0.2s ease;
+    }
+
+    nav a:hover {
+      opacity: 0.7;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 10%, rgba(0, 0, 0, 0.2) 60%),
+        url('https://unsplash.com') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 6rem 4rem;
+      color: #ffffff;
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .hero-tag {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #d5001c; /* Porsche Guards Red accent */
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4.25rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #e0e0e0;
+      margin-bottom: 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.9rem 2rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 4px;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: #ffffff;
+      color: #111111;
+      border: 1px solid #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: #e6e6e6;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #ffffff;
+      border: 1px solid #ffffff;
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Models Grid Section */
+    .models-section {
+      padding: 6rem 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2.25rem;
+      font-weight: 700;
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .model-card {
+      position: relative;
+      height: 420px;
+      border-radius: 8px;
+      overflow: hidden;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.3s ease;
+    }
+
+    .model-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.15) 50%, rgba(0, 0, 0, 0.8));
+      z-index: 1;
+    }
+
+    .model-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .model-header, .model-footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    .model-header h3 {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .model-header span {
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .model-footer p {
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      color: #f0f0f0;
+    }
+
+    /* Highlights / Performance Specs */
+    .specs-banner {
+      background-color: #111111;
+      color: #ffffff;
+      padding: 5rem 4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .spec-item h4 {
+      font-size: 2.75rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .spec-item p {
+      color: #a0a0a0;
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #0a0a0a;
+      color: #888888;
+      padding: 3rem 4rem;
+      text-align: center;
+      font-size: 0.85rem;
+      border-top: 1px solid #222222;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      header {
+        padding: 1rem 1.5rem;
+      }
+      nav ul {
+        display: none;
+      }
+      .hero, .models-section, .specs-banner {
+        padding: 4rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="logo">PORSCHE</div>
+    <nav>
+      <ul>
+        <li><a href="#models">Models</a></li>
+        <li><a href="#performance">Performance</a></li>
+        <li><a href="#configurator">Configurator</a></li>
+        <li><a href="#dealers">Find a Dealer</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">The New 911 Carrera</div>
+      <h1>Timeless Machine.</h1>
+      <p>Iconic silhouette, rear-engine precision, and unmistakable driving dynamics engineered for pure emotion.</p>
+      <div class="btn-group">
+        <a href="#models" class="btn btn-primary">Explore Models</a>
+        <a href="#configurator" class="btn btn-outline">Build Your Porsche</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Models Grid -->
+  <section id="models" class="models-section">
+    <h2 class="section-title">Models</h2>
+    <div class="models-grid">
+      
+      <!-- 911 Card -->
+      <div class="model-card" style="background-image: url('https://unsplash.com');">
+        <div class="model-header">
+          <h3>911</h3>
+          <span>Gasoline / Hybrid</span>
+        </div>
+        <div class="model-footer">
+          <p>The iconic rear-engine sports car with superior performance.</p>
+          <a href="#" class="btn btn-primary">Discover 911</a>
+        </div>
+      </div>
+
+      <!-- Taycan Card -->
+      <div class="model-card" style="background-image: url('https://unsplash.com');">
+        <div class="model-header">
+          <h3>Taycan</h3>
+          <span>Electric</span>
+        </div>
+        <div class="model-footer">
+          <p>Pure electric soul with breathtaking acceleration and range.</p>
+          <a href="#" class="btn btn-primary">Discover Taycan</a>
+        </div>
+      </div>
+
+      <!-- Cayenne Card -->
+      <div class="model-card" style="background-image: url('https://unsplash.com');">
+        <div class="model-header">
+          <h3>Cayenne</h3>
+          <span>Gasoline / E-Hybrid</span>
+        </div>
+        <div class="model-footer">
+          <p>Five doors, everyday versatility, and unmistakable sports car DNA.</p>
+          <a href="#" class="btn btn-primary">Discover Cayenne</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Performance Specs -->
+  <section id="performance" class="specs-banner">
+    <div class="spec-item">
+      <h4>2.7 s</h4>
+      <p>0–100 km/h with Sport Chrono Package</p>
+    </div>
+    <div class="spec-item">
+      <h4>330 km/h</h4>
+      <p>Top Track Speed</p>
+    </div>
+    <div class="spec-item">
+      <h4>478 kW</h4>
+      <p>Max Power Output (650 PS)</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Porsche Concept Page. Built for educational and portfolio demonstration.</p>
+  </footer>
+
+</body>
+</html>
+g

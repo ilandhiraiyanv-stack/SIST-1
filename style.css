@@ -1,0 +1,17 @@
+h1{
+    text-align:center;
+    color:tomato
+}
+body{
+background:linear-gradient(to right, green,     blue);
+}
+body{
+    background:radial-gradient(circle, green,     blue);
+}
+p{
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:40px;
+    font-style:italic;
+    font-weight:100;
+    color:azure
+}

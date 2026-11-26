@@ -1,0 +1,65 @@
+body {
+  margin: 0;
+  background-image: url("sathyabama NEW ARCH.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: Arial;
+  color: white;
+}
+
+.box {
+  background-color: rgba(0, 0, 0, 0.65);
+  min-height: 100vh;
+  padding-top: 40px;
+  text-align: center;
+}
+
+img {
+  width: 170px;
+}
+
+h1 {
+  font-size: 55px;
+  margin: 15px 0;
+}
+
+h2 {
+  color: red;
+  font-size: 38px;
+  margin: 10px 0 60px 0;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 80px;
+}
+
+.left {
+  text-align: left;
+  margin-top: 60px;
+}
+
+.right {
+  text-align: right;
+}
+
+h3 {
+  color: orange;
+  font-size: 40px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+p {
+  font-size: 32px;
+}   

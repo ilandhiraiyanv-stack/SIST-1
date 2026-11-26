@@ -1,0 +1,10 @@
+body {
+    font-family: Arial;
+    margin: 20px;
+}
+
+button {
+    background-color: green;
+    color: white;
+    padding: 8px 15px;
+}
